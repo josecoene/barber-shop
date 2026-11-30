@@ -132,7 +132,7 @@ services:
       - backend
 
   mailpit:
-    image: axllent/mailpit:v1.33.1
+    image: axllent/mailpit:v1.34.0
     ports:
       # Tela do Mailpit só neste computador; o SMTP (1025) fica só na rede interna
       - "127.0.0.1:8025:8025"
