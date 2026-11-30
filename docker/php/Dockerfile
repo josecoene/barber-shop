@@ -129,7 +129,7 @@ RUN npm run build
 # ---------------------------------------------------------------------------
 # web: Nginx com o public/ e o public/build
 # ---------------------------------------------------------------------------
-FROM nginx:1.30.6-alpine AS web
+FROM nginx:1.30.7-alpine AS web
 
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY public/ /var/www/html/public/
