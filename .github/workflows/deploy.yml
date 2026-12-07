@@ -120,7 +120,7 @@ jobs:
       # Passo 1: entra na AWS pela role de deploy, com um token OIDC do GitHub.
       - name: Entra na AWS (OIDC)
         id: aws
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -319,7 +319,7 @@ jobs:
       # As credenciais do passo 1 valem 1 hora, e o build já gastou parte dela.
       - name: Renova as credenciais da AWS
         if: steps.asg.outputs.desired != '0'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
