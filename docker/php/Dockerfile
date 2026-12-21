@@ -14,12 +14,12 @@
 # ---------------------------------------------------------------------------
 # composer: só para copiar o binário do Composer numa versão fixa
 # ---------------------------------------------------------------------------
-FROM composer:2.11.2 AS composer
+FROM composer:2.11.3 AS composer
 
 # ---------------------------------------------------------------------------
 # base: PHP-FPM com as extensões e a configuração comuns ao dev e à produção
 # ---------------------------------------------------------------------------
-FROM php:8.4.27-fpm-bookworm AS base
+FROM php:8.4.28-fpm-bookworm AS base
 
 # Extensão redis do PECL, com o pacote conferido por SHA-256
 ARG PHPREDIS_VERSION=6.3.0
@@ -114,7 +114,7 @@ RUN composer dump-autoload --optimize --no-dev --no-scripts
 # ---------------------------------------------------------------------------
 # assets: CSS e JS do Vite (public/build)
 # ---------------------------------------------------------------------------
-FROM node:24.22.3-alpine AS assets
+FROM node:24.23.0-alpine AS assets
 
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
@@ -129,7 +129,7 @@ RUN npm run build
 # ---------------------------------------------------------------------------
 # web: Nginx com o public/ e o public/build
 # ---------------------------------------------------------------------------
-FROM nginx:1.30.6-alpine AS web
+FROM nginx:1.30.9-alpine AS web
 
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY public/ /var/www/html/public/
